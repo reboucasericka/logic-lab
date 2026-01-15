@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 29 - Simulação de Lançamento de Dado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            flex-direction: column;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .frame {
+            padding: 20px;
+            border-radius: 5px;
+            background-color: #fff;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+        .button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #00a1b3;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            background-color: #11295e;
+            box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #333;
+            text-align: left;
+        }
+        .dice-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none; 
+        }
+        .dice-image-large {
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Exercício 29</h1>
+    <div class="frame">
+        <div class="description">Simule o lançamento de um dado 35.000 vezes.</div>
+        <button class="button" onclick="simularLancamento()">Simular Lançamento</button>
+        <div id="resultado" class="result"></div>
+    </div>
+
+    
+    <div class="dice-overlay" id="dadoOverlay">
+        <img src="simulador-de-dado.jpg" alt="Dado" class="dice-image-large">
+    </div>
+
+    <script>
+        function simularLancamento() {
+            
+            document.getElementById('dadoOverlay').style.display = 'flex';
+            
+            
+            setTimeout(() => {
+                const resultados = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0};
+                const lancamentos = 35000;
+
+                
+                for (let i = 0; i < lancamentos; i++) {
+                    const numero = Math.floor(Math.random() * 6) + 1;
+                    resultados[numero]++;
+                }
+
+                
+                let resultadoTexto = '';
+                for (let numero = 1; numero <= 6; numero++) {
+                    resultadoTexto += `Número ${numero}: ${resultados[numero]} vezes<br>`;
+                }
+                document.getElementById('resultado').innerHTML = resultadoTexto;
+
+                
+                document.getElementById('dadoOverlay').style.display = 'none';
+            }, 3000); 
+        }
+    </script>
+</body>
+</html>

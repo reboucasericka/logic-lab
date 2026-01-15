@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Números</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .button {
+            padding: 10px;
+            background-color: #00a1b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #11295e;
+        }
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th {
+            padding: 10px;
+            text-align: center;
+        }
+        th.numero {
+            background-color: #ff9233; 
+            color: white;
+        }
+        th.contagem {
+            background-color: #3396b7d1; 
+            color: white;
+        }
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contador de Números</h1>
+        <button class="button" onclick="contarNumeros()">Gerar Números e Contar</button>
+        <div class="message" id="resultado"></div>
+    </div>
+
+    <script>
+        function contarNumeros() {
+            
+            const numeros = Array.from({length: 100}, () => Math.floor(Math.random() * 100) + 1);
+            
+            
+            const contador = {};
+
+           
+            numeros.forEach(num => {
+                contador[num] = (contador[num] || 0) + 1;
+            });
+
+            
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.innerHTML = '<h3>Números e suas contagens:</h3>';
+            
+            
+            let tabela = '<table><tr><th class="numero">Número</th><th class="contagem">Contagem</th></tr>';
+            const numPorLinha = 1; 
+            let contagem = 0; 
+
+            for (const [num, count] of Object.entries(contador)) {
+                
+                if (contagem % numPorLinha === 0 && contagem !== 0) {
+                    tabela += '</tr>'; 
+                }
+                
+                
+                tabela += `<td>${num}</td><td>${count}</td>`;
+                contagem++;
+            }
+
+            
+            if (contagem > 0) {
+                tabela += '</tr>';
+            }
+            tabela += '</table>'; 
+
+            
+            resultadoDiv.innerHTML += tabela;
+        }
+    </script>
+</body>
+</html>

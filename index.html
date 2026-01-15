@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios práticos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <audio id="background-music" loop>
+        <source src="musica/musicadojogo.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <div id="particles-js"></div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 150 },
+                color: { value: "#f4f7ec" },
+                shape: { type: "circle" },
+                move: { speed: 5 },
+            },
+        });
+    </script>
+    
+    <div class="conteudo">
+        <button class="button" onclick="toggleDarkMode()">🌙 Alternar Tema</button>
+
+        <h1>Resoluções dos Exercícios</h1>
+        <div class="container">
+        <script>
+            const descricoes = [
+                "É preciso fazer todos exe...", "Já chega de JavaScript!", "O Formando está Aprovado?", 
+                "Eu sou... e tenho...anos", "Mostra na console", "Programa que leia do utilizador...", 
+                "...Data atual do sistema...", "Olá  usuário... Saudação", "Impressao com botão...", 
+                "Exemplo de Mostrar URL", "Positivo ou negativo?", "Maior ou menor???", 
+                "Adivinhe o Número...rnd", "Números em ordem crescente", "Mais Perto de 100...", 
+                "leia a nota quantitativa...", "...Não. Não diga Não...", "...Contar  numéricos...", 
+                "...Inversor de  Frases...", "Converter -> Euro -> Dólar", "...Converter para negativo...", 
+                "...Retira o Imposto...", "Calcula valor com imposto", "Gerador de Senha Aleatória...", 
+                "Encontrar Maior Número gerado", "...Encontrar Menor...", "consumo médio de combustível", 
+                "diferença entre o maior e o menor", "lançamento de um dado 35.000x", "O valor digitado é um número?", 
+                "As senhas são iguais?", "Desenha o retangulo", "Desenha o círculo com canvas", 
+                "Esconde a metade do Email", "Parte a string em pedaços", "Gera asteriscos em linhas", 
+                "Soma numeros de 1 ate...", "Múltiplos de 3 de 0 a 100", "Formata Data mostra mes", 
+                "Controle hora funcionarios", "Verificar Dia da Semana", "Calcula idade em anos", 
+                "Preco certo jogo acerte o preco", "Eleiçoes. Quem ganha?", "quantas vezes cada numero? ", 
+                "Remover Nrs Duplicados", "numero que ocorre mais vezes ", "separa pares a partir de 2 digitos", 
+                "Soma de Arrays Aleatórios", "Matriz de Nrs Aleatórios", "Caracteres Especiais", 
+                "Conv Decimal para Binário", "Cor de Fundo Aleatória", "Cor de Fundo do Parágrafo", 
+                "Gerar colunas e linhas Tabela", "Escreve na tabela 3x3 indice", "Dimensões da Janela", 
+                "Ordenação com Bubble Sort", "Ordenação com Insertion Sort", "Ordenação com Selection Sort"
+            ];
+
+            for (let i = 0; i < descricoes.length; i++) {
+                const exerciseNumber = i + 1;
+                const folder = exerciseNumber <= 15 ? `exe${exerciseNumber}` : `exercicio${exerciseNumber}`;
+                document.write(`
+                    <div class="frame">
+                        <div class="description">
+                            ${descricoes[i]}
+                        </div>
+                        <button class="button" onclick="window.location.href='${folder}/index.html'">Exercício ${exerciseNumber}</button>
+                    </div>
+                `);
+            }
+        </script>
+        </div>
+        <div class="roulette-container">
+            <div class="description"><strong>Jokeeeen Pô!</strong></div>
+            <button class="button" onclick="window.location.href='jokenpo/index.html'">JOGAR!</button>
+        </div>
+
+        <button class="button" onclick="toggleMusic()">🎵 Música</button>
+    </div>
+    
+    <script>
+        const music = document.getElementById('background-music');
+        
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+
+            if (!music.paused) {
+                music.pause();
+            }
+        }
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const frames = document.querySelectorAll(".frame");
+            frames.forEach((frame, index) => {
+                frame.style.opacity = 0;
+                frame.style.transform = "translateY(100px)";
+                setTimeout(() => {
+                    frame.style.transition = "all 0.5s ease";
+                    frame.style.opacity = 1;
+                    frame.style.transform = "translateY(0)";
+                }, index * 100);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

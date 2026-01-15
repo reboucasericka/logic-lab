@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagem do Dia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .message {
+            font-size: 88px;
+            color: #007BFF;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Olá Usuário!</h1>
+    <p class="message" id="mensagem"></p>
+
+    <script>
+        
+        function mostrarMensagem() {
+            const data = new Date(); 
+            const hora = data.getHours(); 
+
+            let mensagem;
+
+            /
+            if (hora >= 5 && hora < 12) {
+                mensagem = "Bom dia";
+            } else if (hora >= 12 && hora < 18) {
+                mensagem = "Boa tarde";
+            } else {
+                mensagem = "Boa noite";
+            }
+
+            
+            document.getElementById('mensagem').innerText = mensagem;
+        }
+
+        
+        mostrarMensagem();
+    </script>
+</body>
+</html>

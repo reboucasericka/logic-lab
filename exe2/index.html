@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Confirmação</title>
+    <style>
+       
+        body {
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+
+       
+        button {
+            font-size: 24px; 
+            padding: 20px 40px; 
+            background-color: #00a1b3; 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+        }
+
+       
+        button:hover {
+            background-color: #11295e; 
+        }
+    </style>
+    <script>
+       
+        function confirmarEscolha() {
+            
+            let continuar = confirm("Deseja continuar a realizar os exercícios?");
+            
+            
+            if (continuar) {
+                alert("Bem escolhido");
+            } 
+            
+            else {
+                alert("Já chega de JavaScript");
+            }
+        }
+    </script>
+</head>
+<body>
+
+    
+    <button onclick="confirmarEscolha()">Clique aqui</button>
+
+</body>
+</html>
